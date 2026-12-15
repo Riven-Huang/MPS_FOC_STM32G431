@@ -44,3 +44,6 @@ host_app/build*.log
 
 # Local project memory
 .workbuddy/
+
+# Local video materials
+/video/

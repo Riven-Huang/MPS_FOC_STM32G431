@@ -50,13 +50,12 @@
 ├── docs/                    # 上电调试说明、电机参数表、新电机适配流程
 ├── figure/                  # README 配图：实物、平台、测试曲线、热像
 ├── host_app/                # Windows 串口上位机：带宽调参、实时波形、模式控制
-├── program/
-│   ├── STM32G431_FOC.ioc    # CubeMX 工程
-│   ├── Core/                # HAL 初始化、中断、外设配置
-│   ├── App/                 # 控制算法与应用逻辑
-│   ├── Drivers/             # CMSIS 与 STM32G4 HAL
-│   └── MDK-ARM/             # Keil 工程
-└── video/                   # 视频脚本与图形素材
+└── program/
+    ├── STM32G431_FOC.ioc    # CubeMX 工程
+    ├── Core/                # HAL 初始化、中断、外设配置
+    ├── App/                 # 控制算法与应用逻辑
+    ├── Drivers/             # CMSIS 与 STM32G4 HAL
+    └── MDK-ARM/             # Keil 工程
 ```
 
 硬件设计同步发布于嘉立创开源广场：[STM32G431-MPS-COMPETITION-FOC](https://oshwhub.com/banzang/project_bpnjkxhi)。`software/` 目录本地保留 MA600A 厂商 MagAlpha 评估软件安装包，未纳入版本管理。
@@ -360,11 +359,7 @@ Algorithm 1  快环（ADC1 注入组完成中断，10 kHz）
 
 先断开电机验证功率级：模式选 `PWM TEST`，三相给不一致的占空比（如 `0.30` / `0.40` / `0.60`），示波器依次看 MCU 六路输出、`MP6539B` 栅极、相线开关波形，确认互补正常、无直通。
 
-<p align="center">
-  <img src="video/dso_30dlpgb105.png" alt="相线 PWM 波形" width="460">
-</p>
-
-单路相线开关波形，`500 mV/div`、`20 us/div`。六路两两互补、中间留死区；三相占空比不同，示波器上才能分清是哪一相。
+观察单路相线开关波形时，示波器可设为 `500 mV/div`、`20 us/div`。六路两两互补、中间留死区；三相占空比不同，示波器上才能分清是哪一相。
 
 再确正方向：模式选 `VOLTAGE`，换相角度先选开环积分电角度，给定 q 轴电压，确认能转起来、且面朝出轴端为逆时针；方向反了就任意对调两根相线。然后把换相角度切成 MA600A 换算的电角度重复一次，此时启动前会先执行 §6.3 的零位对齐。
 
